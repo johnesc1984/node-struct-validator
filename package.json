@@ -1,0 +1,33 @@
+{
+  "name": "node-struct-validator",
+  "version": "1.0.0",
+  "description": "validator for Node.js and JavaScript inspired by TypeScript interfaces",
+  "main": "index.js",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnesc1984/node-struct-validator.git"
+  },
+  "keywords": [
+    "validator",
+    "validation",
+    "schema",
+    "runtime-types",
+    "node-validator",
+    "interface",
+    "types",
+    "nodejs",
+    "node-struct-validator"
+  ],
+  "author": "John Castiblanco",
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/johnesc1984/node-struct-validator/issues"
+  },
+  "homepage": "https://github.com/johnesc1984/node-struct-validator#readme",
+  "files": [
+    "index.js",
+    "core"
+  ]
+}
+
