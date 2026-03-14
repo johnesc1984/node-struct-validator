@@ -31,6 +31,43 @@ Primero definimos las reglas de validación para cada campo.
 ```javascript
 const validator = require("node-struct-validator")
 
+
+```
+
+# Crear Estructuras Básicas
+```javascript
+validator.define({
+  password:[
+    {type:"string", message:"El Campo debe ser un string"},
+    {minLength:7, message:"El Campo debe ser minimo de 7 Caracteres"},
+    {maxLength:15, message:"El Campo debe ser maximo de 15 caracteres"},
+    {containsNumber:true, message:"debe contener almenos un numero"},
+    {regex:/[!@#$%&*()]/,   message:"El campo dete tener almenos un caracter especial !@#$%&*()"}
+  ]
+})
+
+var respuesta = validator.password("admin")
+console.log(respuesta)
+
+//respuesta
+
+{
+  valid: false,
+  errors: [
+    'El Campo debe ser minimo de 7 Caracteres',
+    'debe contener almenos un numero',
+    'El campo dete tener almenos un caracter especial !@#$%&*()'
+  ]
+}
+
+
+```
+---
+
+# Crear estructuras avanzadas (Interfaces)
+Puedes definir **estructuras complejas** de objetos, similares a las **interfaces de TypeScript**.
+
+```javascript
 validator.define({
 
   username:[
@@ -47,41 +84,7 @@ validator.define({
   ]
 
 })
-```
 
-# Crear Estrucutras Basicas
-```javascript
-validator.define({
-  password:[
-    {type:"string", message:"El Campo debe ser un string"},
-    {minLength:7, message:"El Campo debe ser minimo de 7 Caracteres"},
-    {maxLength:15, message:"El Campo debe ser maximo de 15 caracteres"},
-    {containsNumber:true, message:"debe contener almenos un numero"},
-    {regex:/[!@#$%&*()]/,   message:"El campo dete tener almenos un caracter especial !@#$%&*()"}
-  ]
-})
-
-var respuesta = validator.password("admin")
-console.log(respuesta)
-//respuesta
-{
-  valid: false,
-  errors: [
-    'El Campo debe ser minimo de 7 Caracteres',
-    'debe contener almenos un numero',
-    'El campo dete tener almenos un caracter especial !@#$%&*()'
-  ]
-}
-
-
-```
----
-
-# Crear estructuras avanzadas (Interfaces)
-
-Puedes definir **estructuras complejas** de objetos, similares a las **interfaces de TypeScript**.
-
-```javascript
 validator.interface("usuario",{
 
   username:"username",
