@@ -244,6 +244,11 @@ const resultado = validator.usuario({
 })
 
 console.log(resultado)
+
+if(!resultado.valid){
+  return res.status(400).json(resultado)
+}
+
 ```
 
 ---
