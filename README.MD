@@ -159,6 +159,11 @@ Puedes extender el sistema de validación agregando reglas propias.
 ## Registrar una regla
 
 ```javascript
+validator.rule("GeneroMF",(value)=>{
+  var existe = ["M","F"].includes(value)
+  return existe  // Si retorna true continua si no muestra el Mensaje configurado
+})
+
 validator.rule("contieneNumero",(value)=>{
   return /\d/.test(value)
 })
@@ -172,6 +177,9 @@ validator.define({
   password:[
     {type:"string", message:"La contraseña debe ser texto"},
     {contieneNumero:true, message:"La contraseña debe contener al menos un número"}
+  ],
+  sexo:[
+    {GeneroMF:true, message:"El genero debe ser M para Masculino o F para Femenino"}
   ]
 
 })
